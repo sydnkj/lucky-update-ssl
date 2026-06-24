@@ -24,7 +24,7 @@ axios.get(`${LUCKY_API_HOST}/ssl`, {
     // 下载
     return axios.get(`${LUCKY_API_HOST}/ssl/${id}`, {
         headers: {
-            openToken: LUCKY_API_TOKEN,
+            openToken: LUCKY_OPEN_TOKEN,
         },
     })
 }).then(resp => {
