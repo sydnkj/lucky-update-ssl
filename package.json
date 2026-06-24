@@ -1,0 +1,17 @@
+{
+  "name": "update-ssl",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@types/node": "^26.0.0",
+    "axios": "^1.18.0",
+    "dotenv": "^17.4.2"
+  }
+}
