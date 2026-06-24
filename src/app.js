@@ -34,8 +34,8 @@ axios.get(`${LUCKY_API_HOST}/ssl`, {
     const savePath = process.env.SSL_SAVE_PATH || null;
     if (!savePath) { throw new Error("未配置证书链保存路径"); } 
     fs.mkdirSync(path.resolve(savePath), { recursive: true });
-    fs.writeFileSync(path.resolve(savePath, domain.replace(/\*/g,"_") + ".key"), key);
-    fs.writeFileSync(path.resolve(savePath, domain.replace(/\*/g,"_") + ".pem"), cert);
+    fs.writeFileSync(path.resolve(savePath, DOWNLOAD_DOMAIN.replace(/\*/g,"_") + ".key"), key);
+    fs.writeFileSync(path.resolve(savePath, DOWNLOAD_DOMAIN.replace(/\*/g,"_") + ".pem"), cert);
     console.log("证书下载成功！");
 }).catch(err => {
     console.error(err);
