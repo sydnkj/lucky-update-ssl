@@ -18,7 +18,7 @@ axios.get(`${LUCKY_API_HOST}/ssl`, {
 })
 .then(resp => {
     let ssl = null;
-    ssl = resp.data.list.find(item => item.Remark === domain);
+    ssl = resp.data.list.find(item => item.Remark === DOWNLOAD_DOMAIN);
     if (!ssl) { throw new Error("获取SSL证书列表失败"); }
     const id = ssl.Key;
     // 下载
