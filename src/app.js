@@ -148,7 +148,7 @@ function verify({ keyPem, certPem }, target) {
 /* ------------------------------ 落盘 ------------------------------ */
 
 const fileNameOf = (pattern) =>
-  String(pattern).replace(/\*/g, "_").replace(/[^a-zA-Z0-9._-]/g, "_").replace(/^[._]+/, "") || "certificate";
+  String(pattern).replace(/\*/g, "_").replace(/[^a-zA-Z0-9._-]/g, "_").replace(/^\.+/, "") || "certificate";
 
 /** 临时文件 + rename，避免业务进程读到半截文件 */
 async function writeAtomic(dir, name, data, mode) {
@@ -217,7 +217,7 @@ async function main() {
       const files = await save(cfg.saveDir, base, material);
       const expiry = new Date(leaf.validTo).toISOString().slice(0, 10);
 
-      console.log(`✅ ${cfg.domain} ← ${label}（到期 ${expiry}）`);
+      console.log(`✅ ${target.pattern} ← ${label}（到期 ${expiry}）`);
       console.log(`   SAN : ${sans.join(", ")}`);
       console.log(`   key : ${files.key}`);
       console.log(`   pem : ${files.pem}${chainLength > 1 ? `（链 ${chainLength} 张）` : ""}`);

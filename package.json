@@ -1,8 +1,13 @@
 {
   "name": "update-ssl",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "type": "commonjs",
+  "description": "从 Lucky 面板按域名挑选并下载可用证书",
+  "main": "src/app.js",
+  "engines": {
+    "node": ">=16"
+  },
   "scripts": {
     "start": "node src/app.js",
     "start:bun": "bun src/app.js --no-env-file"
