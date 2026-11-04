@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "node src/app.js"
+    "start": "node src/app.js",
+    "start:bun": "bun src/app.js --no-env-file"
   },
   "keywords": [],
   "author": "",
